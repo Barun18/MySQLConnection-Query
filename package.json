@@ -1,0 +1,25 @@
+{
+  "name": "mysql-connection-and-query",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Barun18/MySQLConnection-Query.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Barun18/MySQLConnection-Query/issues"
+  },
+  "homepage": "https://github.com/Barun18/MySQLConnection-Query#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "mysql2": "^3.19.1"
+  }
+}
