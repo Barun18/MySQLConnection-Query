@@ -2,6 +2,7 @@ import mysql from "mysql2/promise";      // for using promise version so that i 
 
 //TODO: Steps are:
 //! 1: to connect mysql server
+
 const db = await mysql.createConnection({
     host:"localhost",
     user:"root",
@@ -11,16 +12,21 @@ const db = await mysql.createConnection({
 //  console.log("mysql connecteed successfully")  //Confirmation line if db is connected or not
 
 //! 2: we need to create a db 
+
 //await db.execute(`create database mysql_db`);  // database creation query
 // console.log( await db.execute(`show databases`));
+
 //! 3: we ned to create a table
+
     // await db.execute(`
     //     CREATE TABLE users (
     //     id INT AUTO_INCREMENT PRIMARY KEY,
     //     username VARCHAR(100) NOT NULL,
     //     email VARCHAR(100) NOT NULL UNIQUE );
     //     `);
+
 //! 4: is to perform CRUD operation
+
 //? 4.1 Insert the data into database
 // TODO: (Not Recommended approach)
 // await db.execute(` 
