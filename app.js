@@ -1,4 +1,4 @@
-import mysql from "mysql2/promise";      // for using promise version so that i can use async/await
+import mysql from "mysql2/promise";      //  promise allows touse async/await
 
 //TODO: Steps are:
 //! 1: to connect mysql server
@@ -9,35 +9,35 @@ const db = await mysql.createConnection({
     password:"18Barun_ghorai",
     database:"mysql_db"
 })
-//  console.log("mysql connecteed successfully")  //Confirmation line if db is connected or not
+  console.log("mysql connecteed successfully")  //Confirmation line if db is connected or not
 
 //! 2: we need to create a db 
 
-//await db.execute(`create database mysql_db`);  // database creation query
-// console.log( await db.execute(`show databases`));
+await db.execute(`create database mysql_db`); 
+ console.log( await db.execute(`show databases`));
 
 //! 3: we ned to create a table
 
-    // await db.execute(`
-    //     CREATE TABLE users (
-    //     id INT AUTO_INCREMENT PRIMARY KEY,
-    //     username VARCHAR(100) NOT NULL,
-    //     email VARCHAR(100) NOT NULL UNIQUE );
-    //     `);
+    await db.execute(`
+        CREATE TABLE users (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        username VARCHAR(100) NOT NULL,
+        email VARCHAR(100) NOT NULL UNIQUE );
+        `);
 
 //! 4: is to perform CRUD operation
 
 //? 4.1 Insert the data into database
 // TODO: (Not Recommended approach)
-// await db.execute(` 
-//     insert into users(username, email) 
-//     values('Rakesh','Rakesh@gmail.com' )
-//     `)
+await db.execute(` 
+    insert into users(username, email) 
+    values('Rakesh','Rakesh@gmail.com' )
+    `)
 //TODO: (Recommmended approach:- Prepared Statements (Best practice) for inserting single row )
-//  await db.execute(` 
-//     insert into users (username,email) 
-//     values ( ?,? )`,
-//     ['Barun Ghorai','barunghorai@gmail.com']);
+ await db.execute(` 
+    insert into users (username,email) 
+    values ( ?,? )`,
+    ['Barun Ghorai','barunghorai@gmail.com']);
 //TODO: We can insert multiple rows 
 const values = 
 [
@@ -47,23 +47,23 @@ const values =
     ['D','d@gmail.com'],
     ['E','e@gmail.com'],
 ] 
- //await db.execute("insert into users(username,email) values(?)", [values]);   //! '(?)' indicates one colum. So it will show errors 
- //await db.execute("insert into users(username,email) values ?", [values]);    //! '?' except more than one column.
- // But still we get error for using 'execute' while inserting more than one row data.
- //await db.query("insert into users(username,email) values ?", [values]);       //TODO Now all rows will be inserted successfully.
+ await db.execute("insert into users(username,email) values(?)", [values]);   //! '(?)' indicates one colum. So it will show errors 
+ await db.execute("insert into users(username,email) values ?", [values]);    //! '?' except more than one column.
+ //But still we get error for using 'execute' while inserting more than one row data.
+ await db.query("insert into users(username,email) values ?", [values]);       //TODO Now all rows will be inserted successfully.
 
 //? 4.2 Read the data from the table
-// const rows = await db.execute (` select * from users `);
-// console.log(rows) //!:- O/P:-- 
-//   All Existing Data along with following attributes and their types
+const rows = await db.execute (` select * from users `);
+console.log(rows)                                                     //!:- O/P:-- 
+ // All Existing Data along with following attributes and their types
 //  [
-    // `id` INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
-    // `username` VARCHAR(100) NOT NULL,
-    // `email` VARCHAR(100) NOT NULL UNIQUE_KEY ]
-//const [rows] = await db.execute(`select * from users `)   // For reading al data
-//console.log(rows);     //TODO: Read All table data. 
-//const [rows] = await db.execute(`select * from users where email="d@gmail.com" `) //TODO: Read data conditionally
-//console.log(rows);
+//     `id` INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+//     `username` VARCHAR(100) NOT NULL,
+//     `email` VARCHAR(100) NOT NULL UNIQUE_KEY ]
+const [rows_all] = await db.execute(`select * from users `)   //TODO: Read All table data.
+console.log(rows_all);                                         
+const [rows_] = await db.execute(`select * from users where email="d@gmail.com" `) //TODO: Read data conditionally
+console.log(rows_);
 
 //? 4.3: Update: uodate the value of any attribute
 //? Syntax: UPDATE table_name SET column1 = volu1, column2 = value2,.... WHERE condition.
@@ -77,7 +77,7 @@ console.error(error);            //TODO: NOTE:console.error():usually shows red 
 
 //? 4.4: DELETE: Delete any rows:
 //? Syntax: delete table_name where condition
-//await db.execute(` delete from users where username="E"`)   //TODO: Delete successfull
+await db.execute(` delete from users where username="E"`)   //TODO: Delete successfull
 const all = await db.execute(` select * from users`)
 console.log(all);
 
